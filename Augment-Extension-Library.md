@@ -69,5 +69,4 @@
 ##### Type
   - `GetNameOfAssembly()` returns the assembly name for a given type
   - `GetDescription()` returns a readable description converting generics to their
-    given types instead of ``1`.  For a method it will return a description of the
-    method with parameter descriptions as well instead of ``1`
+    given types if available (works with MethodInfo, and MethodBase)
