@@ -45,8 +45,9 @@ User[] arrayUsers = CacheManager.Cache(() => GetUsersWith("%T%")).By("array").By
 Removing multiple items from a cache is simple, once you get the cache-key
 concept.  To remove multiple items from the cache simply:
 ```
-// to remove all arrays simply:
+// to remove all arrays that were stored with the "array" context
 CacheManager.Find<User[]>().By("array").RemoveAll();
+
 // is the same as
 CacheManager.Find<IList<User>>().By("array").RemoveAll();
 
@@ -69,7 +70,7 @@ UserRole ur = CacheManager.Cache(() => GetUserRole(id, rid)).By(id, rid).CacheOb
 // cache key = Namespace.UserRole;42,ADMIN;
 ```
 
-The removal if the above entries can be are both easy and useful. Again provided you're
+The removal of the above entries can be are both easy and useful. Again provided you're
 following the cache-key convention that is created.
 ```
 // remove a single user
@@ -79,7 +80,15 @@ CacheManager.Find<User>().By(42).Remove();
 // this includes lists too
 CacheManager.Find<User>().RemoveAll();
 
+// remove ALL user roles for the current user
+CacheManager.Find<UserRole>().By(42, "*").RemoveAll();
+// cache-key Namespace.UserRole;42,*;
+
 ```
+
+For the UserRole RemoveAll example above, a regex pattern is
+created `^Namespace.UserRole;42,[^;]*;` such that we can match
+the beginning of each cache-key and remove appropriately.
 
 
 
