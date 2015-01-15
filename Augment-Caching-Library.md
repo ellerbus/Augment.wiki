@@ -65,8 +65,19 @@ User user = CacheManager.Cache(() => GetUser(id)).By(id).CachedObject;
 // for a composite primary key the following is recommended
 string rid = "ADMIN";
 
-UserRole ur = CacheManager.Cache(() => GetUser(id, rid)).By(id, rid).CacheObject;
+UserRole ur = CacheManager.Cache(() => GetUserRole(id, rid)).By(id, rid).CacheObject;
 // cache key = Namespace.UserRole;42,ADMIN;
+```
+
+The removal if the above entries can be are both easy and useful. Again provided you're
+following the cache-key convention that is created.
+```
+// remove a single user
+CacheManager.Find<User>().By(42).Remove();
+
+// remove EVERYTHING User related object in the cache,
+// this includes lists too
+CacheManager.Find<User>().RemoveAll();
 
 ```
 
