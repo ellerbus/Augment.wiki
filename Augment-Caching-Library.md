@@ -5,7 +5,7 @@ HttpruntimeCahe and MemoryCache. Its concept is simple: *Provide
 a simple cache management strategy that can be part of a TDD.*
 With that said many things in the development world that are made
 simple are by convention, thus Augment.Caching is implemented 
-whereby each cache-key is auto-magically to create relationships
+whereby each cache-key is auto-magic to create relationships
 between objects (more on that later as we move through some 
 examples).
 
@@ -24,27 +24,50 @@ with the same root key: `Namespace.Object;Enumerable;`.  If you have
 to differentiate each cached type list of users, use the `By` method:
 ```
 IList<User> users = CacheManager.Cache(() => GetUsersList()).By("list").CachedObject;
-// cache key = Namespace.Object;Enumerable;list;
+// cache key = Namespace.User;Enumerable;list;
 
 IDictionary<int, User> userLookup = CacheManager.Cache(() => GetUsersLookup()).By("dict").CachedObject;
-// cache key = Namespace.Object;Enumerable;dict;
+// cache key = Namespace.User;Enumerable;dict;
 
 User[] arrayUsers = CacheManager.Cache(() => GetUsersArray()).By("array").CachedObject;
-// cache key = Namespace.Object;Enumerable;array;
+// cache key = Namespace.User;Enumerable;array;
 
 User[] arrayUsers = CacheManager.Cache(() => GetUsersWith("%S%")).By("%S%").CachedObject;
 // cache key = Namespace.Object;Enumerable;%S%;
 
 User[] arrayUsers = CacheManager.Cache(() => GetUsersWith("%S%")).By("array").By("%S%").CachedObject;
-// cache key = Namespace.Object;Enumerable;array;%S%;
+// cache key = Namespace.User;Enumerable;array;%S%;
 
 User[] arrayUsers = CacheManager.Cache(() => GetUsersWith("%T%")).By("array").By("%T%").CachedObject;
-// cache key = Namespace.Object;Enumerable;array;%T%;
+// cache key = Namespace.User;Enumerable;array;%T%;
+```
 
+Removing multiple items from a cache is simple, once you get the cache-key
+concept.  To remove multiple items from the cache simply:
+```
 // to remove all arrays simply:
+CacheManager.Find<User[]>().By("array").RemoveAll();
+// is the same as
 CacheManager.Find<IList<User>>().By("array").RemoveAll();
-//
-CacheManager.Find<IList<User>>().By("array").RemoveAll();
+
+// to remove a single list item (make sure you use the "By" method)
+CacheManager.Find<IList<User>>().By("array").By("%S%").RemoveAll();
+```
+
+#### Storing, Retrieving, and Removing a single of User object
+
+```
+int id = 42;
+
+User user = CacheManager.Cache(() => GetUser(id)).By(id).CachedObject;
+// cache key = Namespace.User;42;
+
+// for a composite primary key the following is recommended
+string rid = "ADMIN";
+
+UserRole ur = CacheManager.Cache(() => GetUser(id, rid)).By(id, rid).CacheObject;
+// cache key = Namespace.UserRole;42,ADMIN;
+
 ```
 
 
