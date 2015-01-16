@@ -68,7 +68,7 @@ var x = CacheManger.Find<IList<T>>()
 ```
 
 There is a final method avaiable for removing cached items: `RemoveAll()`.
-This method use a `Regex` expression to find and match against all
+This method uses a `Regex` expression to find and match against all
 keys in the cache. Keep in mind when using `RemoveAll`, using a BaseType
 is less restrictive and will remove both BaseType items as well as
 IEnumerable ones.
@@ -77,11 +77,11 @@ CacheManger.Find<UserRole>()
         .By(42, "*")
 		.RemoveAll();
 		//  matches all keys using the following expression
-		//  ^Namespace.UserRole;42,.*;.*$
+		//  ^Namespace\.UserRole;42,.*;.*$
 
 CacheManger.Find<IList<UserRole>>()
         .By(42, "*")
 		.RemoveAll();
 		//  matches all keys using the following expression
-		//  ^Namespace.UserRole;42,.*;IEnumerable`1$
+		//  ^Namespace\.UserRole;42,.*;IEnumerable`1$
 ```
