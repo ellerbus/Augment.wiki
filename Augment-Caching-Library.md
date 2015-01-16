@@ -67,9 +67,9 @@ var x = CacheManger.Find<IList<T>>()
 		.Remove();
 ```
 
-There is a final method avaiable for removing cached items: `RemoveAll()`.
+There is a final method available for removing cached items: `RemoveAll()`.
 This method uses a `Regex` expression to find and match against all
-keys in the cache. Keep in mind when using `RemoveAll`, using a BaseType
+keys in the cache. Keep in mind that using a BaseType with `RemoveAll`
 is less restrictive and will remove both BaseType items as well as
 IEnumerable ones.
 ```
