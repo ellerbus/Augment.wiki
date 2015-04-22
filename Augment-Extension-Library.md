@@ -71,3 +71,12 @@
   - `GetNameOfAssembly()` returns the assembly name for a given type
   - `GetDescription()` returns a readable description converting generics to their
     given types if available (works with MethodInfo, and MethodBase)
+
+##### ReflectionHelper
+A simple wrapper for getting and setting properties of an object instance. Not yet tuned for performance since it's a simple wrapper to your typical Reflection objects.
+  - `ReflectionHelper.GetValueOfProperty(instance, name)` returns the value for the given property
+  - `ReflectionHelper.GetValueOfPropertyPath(instance, path)` returns the value for the given property path
+    (ie. "Parent.Child.Name")
+  - `ReflectionHelper.SetValueOfProperty(instance, name, value)` sets the value for the given property
+  - `ReflectionHelper.SetValueOfPropertyPath(instance, path, value)` sets the value for the given property path
+    (ie. "Parent.Child.Name")
