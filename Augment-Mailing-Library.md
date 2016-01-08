@@ -1,6 +1,6 @@
 ## TL;DR (for now)
 
-A fluent mailing library that uses a responsive container to generate email body content. The container template is based on efforts of [RespMail](http://charlesmudy.com/respmail/) by Charles Memud.
+A fluent mailing library that uses a responsive container to generate email body content. The container template is based on efforts of [RespMail](https://github.com/charlesmudy/responsive-html-email-template) by [Charles Memud](http://charlesmudy.com/). Container template as of Jan 2016.
 
 ```cs
 Mailer.Create()
