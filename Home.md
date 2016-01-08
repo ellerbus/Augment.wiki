@@ -11,3 +11,5 @@ from various sources (some known, others unfortunately forgotten).
 [[Augment Extension Library]]
 
 [[Augment Caching Library]]
+
+[[Augment Mailing Library]]
